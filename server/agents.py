@@ -44,9 +44,38 @@ Be accurate and professional.""")
 writer_chain = writer_prompt | llm | StrOutputParser()
 
 
-result = writer_chain.invoke({
-    "topic": "Demand of AI Engineering in 2027",
-    "research": "What is the future of AI Engineering in the next 5 years"
+# Critic Chain
+critic_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are a strict research critic. Evaluate reports based on accuracy, source credibility, completeness, and clarity."),
+    ("human", """Review and evaluate the research report carefully.
+
+Topic: {topic}
+
+Report:
+{report}
+
+Format:
+
+Score: X/10
+
+Strengths:
+- ...
+
+Areas to Improve:
+- ...
+
+Verdict:
+...
+
+Be specific and objective.""")
+])
+
+critic_chain = critic_prompt | llm | StrOutputParser()
+
+
+result = critic_chain.invoke({
+    "topic": "AGI",
+    "report": "Your generated research report goes here"
 })
 
 print(result)
