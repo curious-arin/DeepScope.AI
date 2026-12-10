@@ -20,7 +20,33 @@ def build_reader_agent():
     """Extract detailed content from webpages."""
     return create_agent(model=llm, tools=[scrape_webpage])
 
-reader_agent = build_reader_agent()
-result = reader_agent.invoke({"messages": [("user", "Extract detailed demanding skills in ai in industries from https://www.google.com/")]})
 
-print(result["messages"][-1].content)
+# Research Writer Chain
+writer_prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an expert research writer. Write clear, factual, and well-structured reports using only the provided research."),
+    ("human", """Write a detailed research report.
+
+Topic: {topic}
+
+Research:
+{research}
+
+Structure:
+- Introduction
+- Key Findings (at least 3)
+- Conclusion
+- Sources (relevant URLs)
+
+Be accurate and professional.""")
+])
+
+
+writer_chain = writer_prompt | llm | StrOutputParser()
+
+
+result = writer_chain.invoke({
+    "topic": "Demand of AI Engineering in 2027",
+    "research": "What is the future of AI Engineering in the next 5 years"
+})
+
+print(result)
