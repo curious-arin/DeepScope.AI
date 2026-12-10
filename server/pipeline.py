@@ -1,4 +1,4 @@
-from agents import build_search_agent, build_reader_agent, writer_chain, critic_chain
+from server.agents import build_search_agent, build_reader_agent, writer_chain, critic_chain
 
 
 def run_research_pipeline(topic: str) -> dict:
