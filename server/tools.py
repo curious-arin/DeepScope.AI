@@ -66,5 +66,35 @@ def search_web(query: str) -> str:
 
     return "\n----------\n".join(formatted_results)
 
-result = search_web.invoke({"query": "latest advancements in AI"})
+
+# Extract readable content from a webpage
+@tool
+def scrape_webpage(url: str) -> str:
+    """
+    Extract clean, readable text content from a given webpage URL.
+
+    Sends an HTTP request to the specified webpage, parses its HTML
+    using BeautifulSoup, and removes unnecessary elements such as
+    scripts, styles, navigation bars, and footers.
+
+    Returns up to 3,000 characters of extracted text, making it
+    useful for retrieving detailed information from webpages
+    identified during the web research process.
+    """
+
+    try:
+        response = requests.get(url, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
+
+        soup = BeautifulSoup(response.text, "html.parser")
+
+        for tag in soup(["script", "style", "nav", "footer"]):
+            tag.decompose()
+
+        return soup.get_text(separator=" ", strip=True)[:3000]
+
+    except Exception as error:
+        return f"Unable to extract webpage content: {str(error)}"
+
+
+result = scrape_webpage.invoke({"url": "https://github.com/"})
 print(result)
