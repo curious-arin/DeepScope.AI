@@ -2,7 +2,7 @@ from langchain.agents import create_agent
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from server.tools import search_web, scrape_webpage
+from tools import search_web, scrape_webpage
 from dotenv import load_dotenv
 
 load_dotenv()
