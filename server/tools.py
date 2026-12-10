@@ -95,6 +95,3 @@ def scrape_webpage(url: str) -> str:
     except Exception as error:
         return f"Unable to extract webpage content: {str(error)}"
 
-
-result = scrape_webpage.invoke({"url": "https://github.com/"})
-print(result)
