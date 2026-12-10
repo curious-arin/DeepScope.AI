@@ -44,8 +44,27 @@ def scrape_url(url: str) -> str:
     except Exception as e:
         return f"Could not scrape URL: {str(e)}"
 
-result = scrape_url.invoke({
-    "url": "https://deepmind.google/"
-})
 
+# Search the web for relevant research information
+@tool
+def search_web(query: str) -> str:
+    """
+    Search the web for recent, relevant, and reliable information
+    related to a given research query.
+    Returns the top five search results, including their titles,
+    source URLs, and brief content snippets.
+    """
+
+    search_results = tavily.search(query=query, max_results=5)
+
+    formatted_results = []
+
+    for result in search_results["results"]:
+        formatted_results.append(
+            f"Title: {result['title']} \n Source URL: {result['url']} \n Content Snippet: {result['content'][:300]}"
+        )
+
+    return "\n----------\n".join(formatted_results)
+
+result = search_web.invoke({"query": "latest advancements in AI"})
 print(result)
