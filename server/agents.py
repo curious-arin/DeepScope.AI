@@ -14,8 +14,13 @@ def build_search_agent():
     """Search the web for relevant research sources."""
     return create_agent(model=llm, tools=[search_web])
 
-search_agent = build_search_agent()
 
-result = search_agent.invoke({"messages": [("user", "Find research papers about AGI")]})
+# Reader Agent
+def build_reader_agent():
+    """Extract detailed content from webpages."""
+    return create_agent(model=llm, tools=[scrape_webpage])
+
+reader_agent = build_reader_agent()
+result = reader_agent.invoke({"messages": [("user", "Extract detailed demanding skills in ai in industries from https://www.google.com/")]})
 
 print(result["messages"][-1].content)
