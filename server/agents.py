@@ -71,11 +71,3 @@ Be specific and objective.""")
 ])
 
 critic_chain = critic_prompt | llm | StrOutputParser()
-
-
-result = critic_chain.invoke({
-    "topic": "AGI",
-    "report": "Your generated research report goes here"
-})
-
-print(result)
