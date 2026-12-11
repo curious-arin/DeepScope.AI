@@ -1,25 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import LoginPage from "./pages/LoginPage";
+import ResearchPage from "./pages/ResearchPage";
 
 export default function App() {
-  const [message, setMessage] = useState("Connecting to backend...");
-
-  useEffect(() => {
-    fetch("/api/hello")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Backend request failed");
-        }
-        return response.json();
-      })
-      .then((data) => setMessage(data.message))
-      .catch((error) => {
-        setMessage("Error: " + error.message);
-      });
-  }, []);
-
-  return (
-    <div>
-      <h1>{message}</h1>
-    </div>
-  );
+  const [session, setSession] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem("deepscope-session") || "null"); }
+    catch { return null; }
+  });
+  function signIn(next) {
+    sessionStorage.setItem("deepscope-session", JSON.stringify(next));
+    setSession(next);
+  }
+  function signOut() {
+    sessionStorage.removeItem("deepscope-session");
+    setSession(null);
+  }
+  return session ? <ResearchPage session={session} onSignOut={signOut} /> : <LoginPage onSignIn={signIn} />;
 }

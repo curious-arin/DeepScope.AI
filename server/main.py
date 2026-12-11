@@ -15,7 +15,7 @@ app = FastAPI(title="DeepScope AI API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -32,9 +32,6 @@ async def handle_errors(request: Request, call_next):
             content={"detail": "Something went wrong. Please try again."},
         )
 
-@app.get("/api/hello")
-def hello():
-    return {"message": "Hello from backend!"}
 
 app.include_router(auth_router)
 app.include_router(search_router)
