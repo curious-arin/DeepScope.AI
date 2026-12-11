@@ -18,11 +18,11 @@ sessions = {}
 
 
 class LoginRequest(BaseModel):
-    xai_api_key: str = Field(min_length=1, max_length=500)
+    groq_api_key: str = Field(min_length=1, max_length=500)
     tavily_api_key: str = Field(min_length=1, max_length=500)
-    model: str = Field(default="openai/gpt-oss-120b", min_length=1, max_length=100)
+    model: str = Field(min_length=1, max_length=100)
 
-    @field_validator("xai_api_key", "tavily_api_key", "model")
+    @field_validator("groq_api_key", "tavily_api_key", "model")
     @classmethod
     def validate_fields(cls, value):
         value = value.strip()
@@ -65,7 +65,7 @@ def run_chain(prompt, session, inputs):
 @router.post("/login")
 def login(req: LoginRequest):
     session = {
-        "groq_key": req.xai_api_key,
+        "groq_key": req.groq_api_key,
         "tavily_key": req.tavily_api_key,
         "model": req.model,
         "search_urls": [],
