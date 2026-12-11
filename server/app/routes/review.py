@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
-from app.auth import get_session, run_chain
+from server.app.routes.auth import get_session, run_chain
 from agents import critic_prompt
 
 router = APIRouter(prefix="/api")
