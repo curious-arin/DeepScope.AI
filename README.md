@@ -40,7 +40,7 @@ Users can provide their own Groq API key, Tavily API key, and preferred Groq mod
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/curious-arin/DeepScope.AI
+git clone https://github.com/explorer-arin/DeepScope.AI
 ```
 
 **2. Navigate to the project directory**
