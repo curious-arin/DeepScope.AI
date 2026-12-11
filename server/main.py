@@ -1,15 +1,14 @@
-
 import logging
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.auth import router as auth_router
-from app.search import router as search_router
-from app.read import router as read_router
-from app.write import router as write_router
-from app.review import router as review_router
+from app.routes.auth import router as auth_router
+from app.routes.search import router as search_router
+from app.routes.read import router as read_router
+from app.routes.write import router as write_router
+from app.routes.review import router as review_router
 
 app = FastAPI(title="DeepScope AI API")
 

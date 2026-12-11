@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
-from server.app.routes.auth import get_session
+from app.routes.auth import get_session
 from tools import scrape_webpage
 
 router = APIRouter(prefix="/api")
