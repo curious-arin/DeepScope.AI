@@ -123,6 +123,123 @@ button {
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
+
+/* Step Tracker Layout */
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .step-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Common Card */
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s ease;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.step-header span:first-child {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #64748b;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.step-label {
+  font-size: 12px;
+}
+
+/* Waiting */
+
+.status-waiting .step-dot {
+  background: #475569;
+}
+
+.status-waiting .step-label {
+  color: #64748b;
+}
+
+/* Running */
+
+.status-running {
+  border-color: rgba(103, 232, 249, 0.4);
+  background: rgba(103, 232, 249, 0.06);
+}
+
+.status-running .step-dot {
+  background: #67e8f9;
+  animation: pulse 1.5s infinite;
+}
+
+.status-running .step-label {
+  color: #a5f3fc;
+}
+
+/* Done */
+
+.status-done {
+  border-color: rgba(110, 231, 183, 0.25);
+  background: rgba(110, 231, 183, 0.045);
+}
+
+.status-done .step-dot {
+  background: #6ee7b7;
+}
+
+.status-done .step-label {
+  color: #a7f3d0;
+}
+
+/* Error */
+
+.status-error {
+  border-color: rgba(253, 164, 175, 0.3);
+  background: rgba(253, 164, 175, 0.05);
+}
+
+.status-error .step-dot {
+  background: #fda4af;
+}
+
+.status-error .step-label {
+  color: #fecdd3;
+}
+
+/* Animation */
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -153,4 +270,3 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
-
